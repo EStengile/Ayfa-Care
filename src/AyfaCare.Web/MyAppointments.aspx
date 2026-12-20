@@ -1,18 +1,17 @@
-<%@ Page Title="My appointments" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="MyAppointments.aspx.cs" Inherits="AyfaCare.Web.MyAppointmentsPage" %>
+<%@ Page Title="My appointments" Language="C#" MasterPageFile="~/Portal.Master" AutoEventWireup="true" CodeBehind="MyAppointments.aspx.cs" Inherits="AyfaCare.Web.MyAppointmentsPage" %>
 
 <asp:Content ID="Main" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">My appointments</h1>
-        <a class="btn btn-brand" href="FindDoctor.aspx">Book another</a>
+    <div class="d-flex justify-content-end mb-3">
+        <a class="btn btn-brand" href="FindDoctor.aspx"><i class="bi bi-calendar-plus me-2"></i>Book another</a>
     </div>
 
     <asp:Label ID="lblMessage" runat="server" Visible="false" />
 
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-body">
             <asp:GridView ID="gvAppointments" runat="server" AutoGenerateColumns="False" GridLines="None"
                 ItemType="AyfaCare.Web.Data.AppointmentView" DataKeyNames="AppointmentId"
-                CssClass="table table-hover align-middle mb-0" UseAccessibleHeader="true"
+                CssClass="table table-clean table-hover" UseAccessibleHeader="true"
                 OnRowCommand="gvAppointments_RowCommand"
                 EmptyDataText="You have no appointments yet.">
                 <Columns>
@@ -22,7 +21,7 @@
                     <asp:BoundField DataField="Hospital" HeaderText="Where" />
                     <asp:BoundField DataField="Reason" HeaderText="Reason" />
                     <asp:TemplateField HeaderText="Status">
-                        <ItemTemplate><span class="<%#: Item.StatusBadgeCss %>"><%#: Item.Status %></span></ItemTemplate>
+                        <ItemTemplate><span class="<%#: Item.StatusPillCss %>"><%#: Item.Status %></span></ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField ItemStyle-CssClass="text-end">
                         <ItemTemplate>

@@ -18,7 +18,7 @@ namespace AyfaCare.Web
             BeginAuthenticatedSession();
             Session[SessionKeys.DoctorId] = doctor.Id;
             Session[SessionKeys.DoctorName] = doctor.DisplayName;
-            Response.Redirect("~/DoctorAppointments.aspx", false);
+            Response.Redirect("~/DoctorHome.aspx", false);
             Context.ApplicationInstance.CompleteRequest();
         }
     }

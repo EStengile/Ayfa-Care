@@ -1,0 +1,62 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Auth.Master.cs" Inherits="AyfaCare.Web.AuthMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ayfa Care</title>
+    <link rel="icon" type="image/svg+xml" href="~/Images/logo-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Scripts/datatables/dataTables.dataTables.min.css" />
+    <link rel="stylesheet" href="~/Content/site.css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="container-fluid auth-shell">
+            <div class="row min-vh-100">
+                <div class="col-lg-6 d-flex flex-column px-4 px-md-5 py-4">
+                    <a class="brand" href="<%= ResolveUrl("~/") %>">
+                        <img src="<%= ResolveUrl("~/Images/logo-mark.svg") %>" alt="" /><span>Ayfa Care</span>
+                    </a>
+
+                    <div class="flex-grow-1 d-flex align-items-center">
+                        <div class="auth-form py-5">
+                            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                        </div>
+                    </div>
+
+                    <div class="small">
+                        <a class="link-secondary" href="<%= ResolveUrl("~/") %>">Home</a>
+                        <span class="mx-2 text-muted">|</span>
+                        <a class="link-secondary" href="<%= ResolveUrl("~/FindDoctor.aspx") %>">Our doctors</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 d-none d-lg-block p-3">
+                    <div class="auth-photo">
+                        <img class="auth-art" src="<%= ResolveUrl("~/Images/logo-mark-light.svg") %>" alt="" />
+                        <div class="tagline">
+                            <p>Your care, in one place.</p>
+                            <svg viewBox="0 0 220 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                                <path d="M2 16 C40 16 60 4 92 8 C110 10 112 20 100 20 C90 20 96 6 116 6 C140 6 150 16 218 14" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <script src="<%= ResolveUrl("~/Scripts/jquery-3.7.1.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/datatables/dataTables.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/site.js") %>"></script>
+    <asp:ContentPlaceHolder ID="ScriptsContent" runat="server" />
+</body>
+</html>

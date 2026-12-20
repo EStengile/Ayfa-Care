@@ -6,22 +6,19 @@ namespace AyfaCare.Web
 {
     public partial class SiteMaster : MasterPage
     {
+        /// <summary>Which top-nav item to highlight: "home" or "doctors".</summary>
+        public string ActiveSection { get; set; }
+
+        protected string ActiveClass(string section) => section == ActiveSection ? "active" : "";
+
         protected void Page_PreRender(object sender, EventArgs e)
         {
-            bool isPatient = Session[SessionKeys.PatientId] != null;
-            bool isDoctor = Session[SessionKeys.DoctorId] != null;
-            bool isAdmin = Session[SessionKeys.AdminId] != null;
+            string portal = PortalLinks.HomeFor(Session);
+            phGuest.Visible = portal == null;
+            phSignedIn.Visible = portal != null;
+            lnkPortal.NavigateUrl = portal;
 
-            phGuest.Visible = !isPatient && !isDoctor && !isAdmin;
-            phPatient.Visible = isPatient;
-            phDoctor.Visible = isDoctor;
-            phAdmin.Visible = isAdmin;
-            phSignOut.Visible = isPatient || isDoctor || isAdmin;
-
-            litPatientName.Text = Session[SessionKeys.PatientName] as string;
-            litDoctorName.Text = Session[SessionKeys.DoctorName] as string;
-
-            Page.Title = string.IsNullOrEmpty(Page.Title) ? "AyfaCare" : Page.Title + " | AyfaCare";
+            Page.Title = string.IsNullOrEmpty(Page.Title) ? "Ayfa Care" : Page.Title + " | Ayfa Care";
         }
     }
 }

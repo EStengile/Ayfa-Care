@@ -10,7 +10,7 @@ namespace AyfaCare.Web
     {
         protected global::System.Web.UI.WebControls.PlaceHolder phNotFound;
         protected global::System.Web.UI.WebControls.Panel pnlProfile;
-        protected global::System.Web.UI.WebControls.Image imgPhoto;
+        protected global::System.Web.UI.WebControls.Literal litPhoto;
         protected global::System.Web.UI.WebControls.Literal litName;
         protected global::System.Web.UI.WebControls.Literal litSpecialisation;
         protected global::System.Web.UI.WebControls.Literal litHospital;

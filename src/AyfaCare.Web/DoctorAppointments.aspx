@@ -1,18 +1,17 @@
-<%@ Page Title="Appointments" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="DoctorAppointments.aspx.cs" Inherits="AyfaCare.Web.DoctorAppointmentsPage" %>
+<%@ Page Title="Appointments" Language="C#" MasterPageFile="~/Portal.Master" AutoEventWireup="true" CodeBehind="DoctorAppointments.aspx.cs" Inherits="AyfaCare.Web.DoctorAppointmentsPage" %>
 
 <asp:Content ID="Main" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">Appointment requests</h1>
-        <a class="btn btn-outline-primary" href="DoctorSlots.aspx">Manage availability</a>
+    <div class="d-flex justify-content-end mb-3">
+        <a class="btn btn-outline-brand" href="DoctorSlots.aspx">Manage availability</a>
     </div>
 
     <asp:Label ID="lblMessage" runat="server" Visible="false" />
 
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-body">
             <asp:GridView ID="gvAppointments" runat="server" AutoGenerateColumns="False" GridLines="None"
                 ItemType="AyfaCare.Web.Data.AppointmentView" DataKeyNames="AppointmentId"
-                CssClass="table table-hover align-middle mb-0 js-datatable" UseAccessibleHeader="true"
+                CssClass="table table-clean table-hover js-datatable" UseAccessibleHeader="true"
                 OnRowCommand="gvAppointments_RowCommand"
                 EmptyDataText="No appointments yet. Make sure you have added some available time slots.">
                 <Columns>
@@ -26,7 +25,7 @@
                     </asp:TemplateField>
                     <asp:BoundField DataField="Reason" HeaderText="Reason" />
                     <asp:TemplateField HeaderText="Status">
-                        <ItemTemplate><span class="<%#: Item.StatusBadgeCss %>"><%#: Item.Status %></span></ItemTemplate>
+                        <ItemTemplate><span class="<%#: Item.StatusPillCss %>"><%#: Item.Status %></span></ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField ItemStyle-CssClass="text-end text-nowrap">
                         <ItemTemplate>

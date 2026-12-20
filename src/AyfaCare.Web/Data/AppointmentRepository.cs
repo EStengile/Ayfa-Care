@@ -15,7 +15,7 @@ namespace AyfaCare.Web.Data
     public class AppointmentRepository
     {
         private const string ViewSql = @"
-SELECT a.AppointmentId, a.Reason, a.BookedAt, a.Status,
+SELECT a.AppointmentId, a.Reason, a.BookedAt, a.Status, a.UpdatedAt,
        p.FullName AS PatientName, p.Email AS PatientEmail, p.Phone AS PatientPhone,
        d.FullName AS DoctorName, d.Specialisation, d.Hospital,
        s.SlotDate, s.StartTime, s.EndTime
@@ -146,7 +146,7 @@ FROM Appointments";
             using (var tx = con.BeginTransaction())
             {
                 int updated = Db.Command(con,
-                        "UPDATE Appointments SET Status = @Status WHERE AppointmentId = @Id", tx)
+                        "UPDATE Appointments SET Status = @Status, UpdatedAt = SYSDATETIME() WHERE AppointmentId = @Id", tx)
                     .With("@Status", newStatus.ToString())
                     .With("@Id", appointmentId)
                     .ExecuteNonQuery();
@@ -193,7 +193,8 @@ WHERE Status = 'Booked' AND SlotId = (SELECT SlotId FROM Appointments WHERE Appo
                             EndTime = (TimeSpan)r["EndTime"],
                             Reason = r.GetStringOrNull("Reason"),
                             BookedAt = (DateTime)r["BookedAt"],
-                            Status = (string)r["Status"]
+                            Status = (string)r["Status"],
+                            UpdatedAt = (DateTime)r["UpdatedAt"]
                         });
                     }
                 }

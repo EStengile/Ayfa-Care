@@ -12,6 +12,25 @@ namespace AyfaCare.Web.Infrastructure
         protected int? DoctorId => Session[SessionKeys.DoctorId] as int?;
         protected int? AdminId => Session[SessionKeys.AdminId] as int?;
 
+        /// <summary>
+        /// Public pages (doctor directory and profiles) override this so that signed-in users
+        /// see them inside their portal layout instead of the public site layout.
+        /// </summary>
+        protected virtual bool UsePortalWhenSignedIn => false;
+
+        /// <summary>True when the page is being shown inside a portal (sidebar) layout.</summary>
+        protected bool InPortal => string.Equals(MasterPageFile, "~/Portal.Master", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>Wrapper class for page content: public pages need a centred container, portal pages do not.</summary>
+        protected string ContentContainerCss => InPortal ? "" : "container-xl py-5";
+
+        protected override void OnPreInit(EventArgs e)
+        {
+            base.OnPreInit(e);
+            if (UsePortalWhenSignedIn && PortalLinks.HomeFor(Session) != null)
+                MasterPageFile = "~/Portal.Master";
+        }
+
         /// <summary>Shows a Bootstrap alert in a Label. Text is HTML-encoded.</summary>
         protected static void ShowMessage(Label label, string message, string kind = "info")
         {

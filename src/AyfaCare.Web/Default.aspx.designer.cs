@@ -8,5 +8,6 @@ namespace AyfaCare.Web
 {
     public partial class DefaultPage
     {
+        public new global::AyfaCare.Web.SiteMaster Master => (global::AyfaCare.Web.SiteMaster)base.Master;
     }
 }

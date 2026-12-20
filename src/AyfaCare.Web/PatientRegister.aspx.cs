@@ -54,7 +54,7 @@ namespace AyfaCare.Web
             BeginAuthenticatedSession();
             Session[SessionKeys.PatientId] = patient.Id;
             Session[SessionKeys.PatientName] = patient.FullName;
-            Response.Redirect("~/FindDoctor.aspx?welcome=1", false);
+            Response.Redirect("~/PatientHome.aspx?welcome=1", false);
             Context.ApplicationInstance.CompleteRequest();
         }
     }

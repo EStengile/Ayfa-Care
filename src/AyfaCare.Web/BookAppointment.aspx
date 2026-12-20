@@ -1,9 +1,9 @@
-<%@ Page Title="Book appointment" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="BookAppointment.aspx.cs" Inherits="AyfaCare.Web.BookAppointmentPage" %>
+<%@ Page Title="Book appointment" Language="C#" MasterPageFile="~/Portal.Master" AutoEventWireup="true" CodeBehind="BookAppointment.aspx.cs" Inherits="AyfaCare.Web.BookAppointmentPage" %>
 
 <asp:Content ID="Main" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="card shadow-sm mx-auto form-card">
-        <div class="card-header bg-brand text-white">
-            <h1 class="h4 mb-0">Confirm your appointment</h1>
+    <div class="card mx-auto form-card">
+        <div class="card-header bg-white py-3">
+            <h2 class="card-title-serif mb-0">Confirm your appointment</h2>
         </div>
         <div class="card-body">
             <asp:Label ID="lblMessage" runat="server" Visible="false" />

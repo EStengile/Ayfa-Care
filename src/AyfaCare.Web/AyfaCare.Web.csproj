@@ -58,36 +58,35 @@
   <ItemGroup>
     <Content Include="AdminDashboard.aspx" />
     <Content Include="AdminLogin.aspx" />
+    <Content Include="Auth.Master" />
     <Content Include="BookAppointment.aspx" />
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.min.css.map" />
     <Content Include="Content\site.css" />
     <Content Include="Default.aspx" />
     <Content Include="DoctorAppointments.aspx" />
+    <Content Include="DoctorHome.aspx" />
     <Content Include="DoctorLogin.aspx" />
     <Content Include="DoctorProfile.aspx" />
     <Content Include="DoctorRegister.aspx" />
     <Content Include="DoctorSlots.aspx" />
     <Content Include="Error.html" />
     <Content Include="FindDoctor.aspx" />
-    <Content Include="Images\clinic.png" />
-    <Content Include="Images\healthcare.png" />
-    <Content Include="Images\hospital.png" />
-    <Content Include="Images\icons\email.png" />
-    <Content Include="Images\icons\maps-and-flags.png" />
-    <Content Include="Images\icons\phone.png" />
-    <Content Include="Images\icons\stethoscope.png" />
-    <Content Include="Images\user.png" />
+    <Content Include="Images\logo-mark-light.svg" />
+    <Content Include="Images\logo-mark.svg" />
     <Content Include="Logout.aspx" />
     <Content Include="MyAppointments.aspx" />
+    <Content Include="PatientHome.aspx" />
     <Content Include="PatientLogin.aspx" />
     <Content Include="PatientRegister.aspx" />
+    <Content Include="Portal.Master" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js.map" />
     <Content Include="Scripts\datatables\dataTables.dataTables.min.css" />
     <Content Include="Scripts\datatables\dataTables.min.js" />
     <Content Include="Scripts\jquery-3.7.1.min.js" />
     <Content Include="Scripts\jquery-3.7.1.min.map" />
+    <Content Include="Scripts\site.js" />
     <Content Include="Site.Master" />
     <Content Include="Uploads\Web.config" />
     <Content Include="Web.config" />
@@ -104,6 +103,7 @@
     <Compile Include="Infrastructure\EmailService.cs" />
     <Compile Include="Infrastructure\GridViewExtensions.cs" />
     <Compile Include="Infrastructure\PhotoStorage.cs" />
+    <Compile Include="Infrastructure\PortalLinks.cs" />
     <Compile Include="Infrastructure\SessionKeys.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="AdminDashboard.aspx.cs">
@@ -119,6 +119,13 @@
     </Compile>
     <Compile Include="AdminLogin.aspx.designer.cs">
       <DependentUpon>AdminLogin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Auth.Master.cs">
+      <DependentUpon>Auth.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Auth.Master.designer.cs">
+      <DependentUpon>Auth.Master</DependentUpon>
     </Compile>
     <Compile Include="BookAppointment.aspx.cs">
       <DependentUpon>BookAppointment.aspx</DependentUpon>
@@ -140,6 +147,13 @@
     </Compile>
     <Compile Include="DoctorAppointments.aspx.designer.cs">
       <DependentUpon>DoctorAppointments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DoctorHome.aspx.cs">
+      <DependentUpon>DoctorHome.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DoctorHome.aspx.designer.cs">
+      <DependentUpon>DoctorHome.aspx</DependentUpon>
     </Compile>
     <Compile Include="DoctorLogin.aspx.cs">
       <DependentUpon>DoctorLogin.aspx</DependentUpon>
@@ -190,6 +204,13 @@
     <Compile Include="MyAppointments.aspx.designer.cs">
       <DependentUpon>MyAppointments.aspx</DependentUpon>
     </Compile>
+    <Compile Include="PatientHome.aspx.cs">
+      <DependentUpon>PatientHome.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PatientHome.aspx.designer.cs">
+      <DependentUpon>PatientHome.aspx</DependentUpon>
+    </Compile>
     <Compile Include="PatientLogin.aspx.cs">
       <DependentUpon>PatientLogin.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -203,6 +224,13 @@
     </Compile>
     <Compile Include="PatientRegister.aspx.designer.cs">
       <DependentUpon>PatientRegister.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portal.Master.cs">
+      <DependentUpon>Portal.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portal.Master.designer.cs">
+      <DependentUpon>Portal.Master</DependentUpon>
     </Compile>
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>

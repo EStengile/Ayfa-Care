@@ -81,6 +81,7 @@ CREATE TABLE dbo.Appointments
     PatientId     INT           NOT NULL CONSTRAINT FK_Appointments_Patients  REFERENCES dbo.Patients (PatientId),
     Reason        NVARCHAR(500) NOT NULL,
     BookedAt      DATETIME2(0)  NOT NULL CONSTRAINT DF_Appointments_BookedAt DEFAULT SYSDATETIME(),
+    UpdatedAt     DATETIME2(0)  NOT NULL CONSTRAINT DF_Appointments_UpdatedAt DEFAULT SYSDATETIME(),
     Status        NVARCHAR(20)  NOT NULL CONSTRAINT DF_Appointments_Status DEFAULT N'Pending',
     CONSTRAINT CK_Appointments_Status CHECK (Status IN (N'Pending', N'Accepted', N'Declined', N'Cancelled'))
 );

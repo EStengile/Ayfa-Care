@@ -1,14 +1,13 @@
-<%@ Page Title="My availability" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="DoctorSlots.aspx.cs" Inherits="AyfaCare.Web.DoctorSlotsPage" %>
+<%@ Page Title="My availability" Language="C#" MasterPageFile="~/Portal.Master" AutoEventWireup="true" CodeBehind="DoctorSlots.aspx.cs" Inherits="AyfaCare.Web.DoctorSlotsPage" %>
 
 <asp:Content ID="Main" ContentPlaceHolderID="MainContent" runat="server">
-    <h1 class="h3 mb-3">My availability</h1>
     <asp:Label ID="lblMessage" runat="server" Visible="false" />
 
     <div class="row g-4">
         <div class="col-lg-4">
-            <div class="card shadow-sm">
-                <div class="card-header bg-brand text-white">
-                    <h2 class="h5 mb-0"><asp:Literal ID="litFormTitle" runat="server" Text="Add a time slot" /></h2>
+            <div class="card">
+                <div class="card-header bg-white py-3">
+                    <h2 class="card-title-serif fs-4 mb-0"><asp:Literal ID="litFormTitle" runat="server" Text="Add a time slot" /></h2>
                 </div>
                 <div class="card-body">
                     <asp:HiddenField ID="hfSlotId" runat="server" />
@@ -43,12 +42,12 @@
         </div>
 
         <div class="col-lg-8">
-            <div class="card shadow-sm">
-                <div class="card-header bg-white"><h2 class="h5 mb-0">Your time slots</h2></div>
+            <div class="card">
+                <div class="card-header bg-white"><h2 class="card-title-serif fs-4 mb-0">Your time slots</h2></div>
                 <div class="card-body">
                     <asp:GridView ID="gvSlots" runat="server" AutoGenerateColumns="False" GridLines="None"
                         ItemType="AyfaCare.Core.Models.TimeSlot" DataKeyNames="Id"
-                        CssClass="table table-hover align-middle mb-0 js-datatable" UseAccessibleHeader="true"
+                        CssClass="table table-clean table-hover js-datatable" UseAccessibleHeader="true"
                         OnRowCommand="gvSlots_RowCommand"
                         EmptyDataText="You have not added any time slots yet.">
                         <Columns>

@@ -11,12 +11,8 @@ namespace AyfaCare.Web
         protected global::System.Web.UI.WebControls.ContentPlaceHolder HeadContent;
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
         protected global::System.Web.UI.WebControls.PlaceHolder phGuest;
-        protected global::System.Web.UI.WebControls.PlaceHolder phPatient;
-        protected global::System.Web.UI.WebControls.Literal litPatientName;
-        protected global::System.Web.UI.WebControls.PlaceHolder phDoctor;
-        protected global::System.Web.UI.WebControls.Literal litDoctorName;
-        protected global::System.Web.UI.WebControls.PlaceHolder phAdmin;
-        protected global::System.Web.UI.WebControls.PlaceHolder phSignOut;
+        protected global::System.Web.UI.WebControls.PlaceHolder phSignedIn;
+        protected global::System.Web.UI.WebControls.HyperLink lnkPortal;
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
         protected global::System.Web.UI.WebControls.ContentPlaceHolder ScriptsContent;
     }

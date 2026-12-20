@@ -19,7 +19,7 @@ namespace AyfaCare.Web
             BeginAuthenticatedSession();
             Session[SessionKeys.PatientId] = patient.Id;
             Session[SessionKeys.PatientName] = patient.FullName;
-            RedirectToLocal(Request.QueryString["returnUrl"], "~/FindDoctor.aspx");
+            RedirectToLocal(Request.QueryString["returnUrl"], "~/PatientHome.aspx");
         }
     }
 }

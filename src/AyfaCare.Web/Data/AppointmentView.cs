@@ -1,4 +1,5 @@
 using System;
+using AyfaCare.Core.Formatting;
 
 namespace AyfaCare.Web.Data
 {
@@ -17,22 +18,45 @@ namespace AyfaCare.Web.Data
         public TimeSpan EndTime { get; set; }
         public string Reason { get; set; }
         public DateTime BookedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
         public string Status { get; set; }
 
         public string TimeRange => $"{StartTime:hh\\:mm} - {EndTime:hh\\:mm}";
+        public DateTime StartsAt => SlotDate.Date + StartTime;
         public bool IsPending => Status == "Pending";
-        public bool CanCancel => (Status == "Pending" || Status == "Accepted") && SlotDate >= DateTime.Today;
+        public bool IsOpen => Status == "Pending" || Status == "Accepted";
+        public bool CanCancel => IsOpen && StartsAt > DateTime.Now;
 
-        public string StatusBadgeCss
+        public string StatusPillCss => "pill pill-" + (Status ?? "").ToLowerInvariant();
+
+        public string PatientInitials => DisplayText.Initials(PatientName);
+        public string PatientAvatarCss => "avatar avatar-c" + DisplayText.AvatarColour(PatientName);
+
+        /// <summary>Short description of the latest change, for "recent activity" lists.</summary>
+        public string ActivityText
         {
             get
             {
                 switch (Status)
                 {
-                    case "Accepted": return "badge bg-success";
-                    case "Declined": return "badge bg-danger";
-                    case "Cancelled": return "badge bg-secondary";
-                    default: return "badge bg-warning text-dark";
+                    case "Accepted": return "Appointment confirmed by Dr. " + DoctorName;
+                    case "Declined": return "Dr. " + DoctorName + " could not take your appointment";
+                    case "Cancelled": return "Appointment with Dr. " + DoctorName + " cancelled";
+                    default: return "Appointment requested with Dr. " + DoctorName;
+                }
+            }
+        }
+
+        public string ActivityIcon
+        {
+            get
+            {
+                switch (Status)
+                {
+                    case "Accepted": return "bi-calendar2-check";
+                    case "Declined": return "bi-calendar2-x";
+                    case "Cancelled": return "bi-x-circle";
+                    default: return "bi-send";
                 }
             }
         }

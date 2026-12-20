@@ -1,4 +1,4 @@
-# AyfaCare – online doctor booking
+# Ayfa Care – online doctor booking
 
 [![CI](https://github.com/BroadSpec/AyfaCare/actions/workflows/ci.yml/badge.svg)](https://github.com/BroadSpec/AyfaCare/actions/workflows/ci.yml)
 
@@ -16,13 +16,14 @@ tested codebase (see [Project history](#project-history)).
 ## Features
 
 **Patients**
-- Register and sign in
+- Register and sign in to a patient portal with a personal dashboard (next appointment and recent activity)
 - Browse doctors and filter by specialisation, name, hospital or area
 - View a doctor's profile and upcoming open slots
 - Request an appointment and give a reason for the visit
 - Track appointments (Pending / Accepted / Declined / Cancelled) and cancel them
 
 **Doctors**
+- Doctor portal overview: today's appointments, requests to review, upcoming schedule and next patient
 - Register a practice with an optional profile photo
 - Add, edit and delete availability, with overlap detection
 - Accept or decline appointment requests; declining frees the slot again
@@ -36,10 +37,10 @@ tested codebase (see [Project history](#project-history)).
 
 | Layer | Technology |
 | --- | --- |
-| Web front end | ASP.NET Web Forms (.NET Framework 4.7.2), Bootstrap 5, jQuery, DataTables |
+| Web front end | ASP.NET Web Forms (.NET Framework 4.7.2), Bootstrap 5, Bootstrap Icons, jQuery, DataTables |
 | Domain library | C# class library (`AyfaCare.Core`) targeting .NET Framework 4.7.2 and .NET 8 |
 | Data | SQL Server / LocalDB with ADO.NET (parameterised queries, repository classes) |
-| Tests | xUnit (57 tests) |
+| Tests | xUnit (78 tests) |
 | CI | GitHub Actions: unit tests on Linux, full solution build on Windows |
 
 ## Architecture
@@ -54,7 +55,10 @@ AyfaCare.sln
 │   └── AyfaCare.Web/           ASP.NET Web Forms site
 │       ├── Data/               Repositories: all SQL lives here
 │       ├── Infrastructure/     DB access, role-based base pages, uploads, email
-│       └── *.aspx              Pages (one master page, Bootstrap layout)
+│       ├── Site.Master         Public site layout (home, doctor directory)
+│       ├── Auth.Master         Split-screen sign-in / registration layout
+│       ├── Portal.Master       Sidebar layout for the patient, doctor and management portals
+│       └── *.aspx              Pages
 ├── tests/AyfaCare.Core.Tests/  Unit tests for the domain library
 └── database/                   Schema and demo seed scripts
 ```
@@ -108,6 +112,16 @@ All demo people and practices are fictional.
 Copy `src/AyfaCare.Web/Web.secrets.config.example` to `Web.secrets.config` in the same folder and fill in your SMTP details.
 For Gmail, use an [App Password](https://myaccount.google.com/apppasswords).
 
+### Using your own photos
+The design leaves room for photography (the home page hero, the sign-in panel and the patient welcome banner).
+Put images in `src/AyfaCare.Web/Images/` and set them at the top of `Content/site.css`:
+
+```css
+--ac-hero-photo: url("../Images/hero.jpg");
+--ac-auth-photo: url("../Images/sign-in.jpg");
+--ac-patient-photo: url("../Images/patient.jpg");
+```
+
 ### Running the tests
 The domain library and its tests are cross-platform:
 
@@ -136,7 +150,7 @@ AyfaCare was built in 2025 as a group assignment at university. After graduating
 - Merged the separate class library into `AyfaCare.Core` and fixed its constructor bugs, which stopped it from compiling
 - Replaced string-built SQL with parameterised queries in repository classes, closing SQL injection holes
 - Replaced plain-text passwords with salted PBKDF2 hashes
-- Moved every page onto a single master page, and removed duplicated navbars, scripts and stylesheets
+- Redesigned the UI: a new teal design system, a public site, split-screen sign-in pages, and sidebar portals for patients, doctors and managers
 - Fixed broken links and redirects, and removed unfinished pages and placeholder data
 - Linked bookings to the signed-in patient, so patients can track and cancel their appointments
 - Added transactional booking to stop double-booking, plus overlap checks for doctor slots
