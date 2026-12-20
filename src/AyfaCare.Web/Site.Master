@@ -1,0 +1,98 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="AyfaCare.Web.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AyfaCare</title>
+    <link rel="icon" type="image/png" href="~/Images/clinic.png" />
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Scripts/datatables/dataTables.dataTables.min.css" />
+    <link rel="stylesheet" href="~/Content/site.css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <form id="form1" runat="server" class="d-flex flex-column flex-grow-1">
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-brand shadow-sm">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="<%= ResolveUrl("~/") %>">
+                    <img src="<%= ResolveUrl("~/Images/clinic.png") %>" alt="" width="36" height="36" class="me-2 bg-white rounded-circle p-1" />
+                    AyfaCare
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/") %>">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/FindDoctor.aspx") %>">Find a doctor</a></li>
+                    </ul>
+
+                    <ul class="navbar-nav">
+                        <asp:PlaceHolder ID="phGuest" runat="server">
+                            <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/PatientLogin.aspx") %>">Patient sign in</a></li>
+                            <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/DoctorLogin.aspx") %>">Doctor sign in</a></li>
+                            <li class="nav-item ms-lg-2">
+                                <a class="btn btn-light btn-sm mt-1" href="<%= ResolveUrl("~/PatientRegister.aspx") %>">Register</a>
+                            </li>
+                        </asp:PlaceHolder>
+
+                        <asp:PlaceHolder ID="phPatient" runat="server" Visible="false">
+                            <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/MyAppointments.aspx") %>">My appointments</a></li>
+                            <li class="nav-item"><span class="navbar-text px-2">Hi, <asp:Literal ID="litPatientName" runat="server" Mode="Encode" /></span></li>
+                        </asp:PlaceHolder>
+
+                        <asp:PlaceHolder ID="phDoctor" runat="server" Visible="false">
+                            <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/DoctorSlots.aspx") %>">My availability</a></li>
+                            <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/DoctorAppointments.aspx") %>">Appointments</a></li>
+                            <li class="nav-item"><span class="navbar-text px-2"><asp:Literal ID="litDoctorName" runat="server" Mode="Encode" /></span></li>
+                        </asp:PlaceHolder>
+
+                        <asp:PlaceHolder ID="phAdmin" runat="server" Visible="false">
+                            <li class="nav-item"><a class="nav-link" href="<%= ResolveUrl("~/AdminDashboard.aspx") %>">Dashboard</a></li>
+                        </asp:PlaceHolder>
+
+                        <asp:PlaceHolder ID="phSignOut" runat="server" Visible="false">
+                            <li class="nav-item ms-lg-2">
+                                <a class="btn btn-outline-light btn-sm mt-1" href="<%= ResolveUrl("~/Logout.aspx") %>">Sign out</a>
+                            </li>
+                        </asp:PlaceHolder>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="flex-grow-1 py-4">
+            <div class="container">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </div>
+        </main>
+
+        <footer class="bg-dark text-white-50 py-4 mt-auto">
+            <div class="container d-flex flex-column flex-md-row justify-content-between">
+                <span>&copy; <%= DateTime.Now.Year %> AyfaCare &middot; Online doctor booking</span>
+                <span>
+                    <a class="text-white-50 text-decoration-none" href="<%= ResolveUrl("~/AdminLogin.aspx") %>">Management</a>
+                </span>
+            </div>
+        </footer>
+    </form>
+
+    <script src="<%= ResolveUrl("~/Scripts/jquery-3.7.1.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/datatables/dataTables.min.js") %>"></script>
+    <script>
+        // Any GridView rendered with CssClass "js-datatable" gets searching, sorting and paging.
+        $(function () {
+            $("table.js-datatable").each(function () {
+                if ($(this).find("thead").length) { new DataTable(this, { pageLength: 10, order: [] }); }
+            });
+        });
+    </script>
+    <asp:ContentPlaceHolder ID="ScriptsContent" runat="server" />
+</body>
+</html>

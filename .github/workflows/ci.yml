@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test:
+    name: Unit tests (.NET 8, Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Test domain library
+        run: dotnet test tests/AyfaCare.Core.Tests/AyfaCare.Core.Tests.csproj --configuration Release --logger "console;verbosity=normal"
+
+  build-web:
+    name: Build web app (.NET Framework 4.7.2, Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Restore and build solution
+        run: msbuild AyfaCare.sln -restore -p:Configuration=Release -verbosity:minimal
