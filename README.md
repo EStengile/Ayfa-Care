@@ -1,6 +1,6 @@
 # Ayfa Care – online doctor booking
 
-[![CI](https://github.com/EStengile/AyfaCare/actions/workflows/ci.yml/badge.svg)](https://github.com/EStengile/AyfaCare/actions/workflows/ci.yml)
+[![CI](https://github.com/EStengile/Ayfa-Care/actions/workflows/ci.yml/badge.svg)](https://github.com/EStengile/Ayfa-Care/actions/workflows/ci.yml)
 
 AyfaCare is a web application that lets patients find a healthcare practitioner, see their open time slots and
 request an appointment online. Doctors publish their own availability and accept or decline requests, and
