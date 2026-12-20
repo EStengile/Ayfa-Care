@@ -165,7 +165,7 @@ and can explain how each part works. The refactor:
 
 ### Team
 - **Elethu Stengile** ([@EStengile](https://github.com/EStengile)): member of the original student team, and the 2026 refactor
-- The original version was built together with fellow students; their names will be added here with their permission.
+- The original version was a group project, built together with fellow students.
 
 ## Roadmap
 - Public clinic directory with walk-in hours
