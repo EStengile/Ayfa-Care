@@ -1,13 +1,13 @@
 # Ayfa Care – online doctor booking
 
-[![CI](https://github.com/BroadSpec/AyfaCare/actions/workflows/ci.yml/badge.svg)](https://github.com/BroadSpec/AyfaCare/actions/workflows/ci.yml)
+[![CI](https://github.com/EStengile/AyfaCare/actions/workflows/ci.yml/badge.svg)](https://github.com/EStengile/AyfaCare/actions/workflows/ci.yml)
 
 AyfaCare is a web application that lets patients find a healthcare practitioner, see their open time slots and
 request an appointment online. Doctors publish their own availability and accept or decline requests, and
 practice managers get a dashboard of activity across the platform.
 
-It started as a university group project and has since been refactored into a cleaner, more secure,
-tested codebase (see [Project history](#project-history)).
+It was originally built as a group university project. Afterwards I refactored it on my own, using AI tools to help
+with the security fixes, tests and the UI redesign (see [Project history](#project-history)).
 
 <!-- TODO: add docs/screenshots/home.png, then uncomment:
 ![Home page](docs/screenshots/home.png)
@@ -92,7 +92,10 @@ sqlcmd -S "(localdb)\MSSQLLocalDB" -I -i database\01_schema.sql
 sqlcmd -S "(localdb)\MSSQLLocalDB" -I -i database\02_seed.sql
 ```
 
-If you use SQL Server Express instead, change `Data Source` in `src/AyfaCare.Web/Web.config` to `.\SQLEXPRESS`.
+If you use SQL Server Express instead, run the scripts with `-S ".\SQLEXPRESS"`, then point the site at it without
+touching `Web.config`: copy `src/AyfaCare.Web/Web.secrets.config.example` to `Web.secrets.config` (git-ignored) and
+uncomment the `ConnectionStrings:AyfaCare` line. Express runs as a Windows service, so it is a good fallback if
+LocalDB fails to start under IIS Express ("Error occurred during LocalDB instance startup").
 
 ### 2. Run the site
 Open `AyfaCare.sln` and press **F5**. **AyfaCare.Web** is the default startup project. If Visual Studio says a class library cannot be started, right-click **AyfaCare.Web** in Solution Explorer and choose **Set as Startup Project**. Visual Studio remembers startup choices from earlier opens in the hidden `.vs` folder, so you may need to do this once.
@@ -113,13 +116,14 @@ Copy `src/AyfaCare.Web/Web.secrets.config.example` to `Web.secrets.config` in th
 For Gmail, use an [App Password](https://myaccount.google.com/apppasswords).
 
 ### Using your own photos
-The design leaves room for photography (the home page hero, the sign-in panel and the patient welcome banner).
-Put images in `src/AyfaCare.Web/Images/` and set them at the top of `Content/site.css`:
+Photos live in `src/AyfaCare.Web/Images/photos/`. The home page hero, the sign-in panel and the patient welcome banner
+are set at the top of `Content/site.css`; the service cards and practitioner banner reference their images in `Default.aspx`.
+To swap one, replace the file with a JPG of the same name (about 800px wide for cards, 1400 to 1700px for banners).
 
 ```css
---ac-hero-photo: url("../Images/hero.jpg");
---ac-auth-photo: url("../Images/sign-in.jpg");
---ac-patient-photo: url("../Images/patient.jpg");
+--ac-hero-photo: url("../Images/photos/hero.jpg");
+--ac-auth-photo: url("../Images/photos/sign-in.jpg");
+--ac-patient-photo: url("../Images/photos/patient.jpg");
 ```
 
 ### Running the tests
@@ -145,7 +149,9 @@ _Screenshots coming soon._
 
 ## Project history
 
-AyfaCare was built in 2025 as a group assignment at university. After graduating, I refactored it for my portfolio:
+AyfaCare was built in 2025 as a group assignment at the University of Fort Hare. Afterwards I refactored it for my
+portfolio, using AI tools (Claude) to help with the security fixes, tests and the UI redesign. I reviewed every change
+and can explain how each part works. The refactor:
 
 - Merged the separate class library into `AyfaCare.Core` and fixed its constructor bugs, which stopped it from compiling
 - Replaced string-built SQL with parameterised queries in repository classes, closing SQL injection holes
@@ -158,10 +164,8 @@ AyfaCare was built in 2025 as a group assignment at university. After graduating
 - Added database scripts with seed data, unit tests and CI
 
 ### Team
-<!-- TODO: add your teammates' names (and GitHub profiles if they agree) and describe your own part in the original project. -->
-- **Elethu** ([@BroadSpec](https://github.com/BroadSpec)): _your role in the original project_ and the 2025 refactor
-- _Teammate name_
-- _Teammate name_
+- **Elethu Stengile** ([@EStengile](https://github.com/EStengile)): member of the original student team, and the 2026 refactor
+- The original version was built together with fellow students; their names will be added here with their permission.
 
 ## Roadmap
 - Public clinic directory with walk-in hours

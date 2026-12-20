@@ -22,6 +22,10 @@ GO
 CREATE DATABASE AyfaCare;
 GO
 
+-- LocalDB turns AUTO_CLOSE on for new databases; keep the database open between requests.
+ALTER DATABASE AyfaCare SET AUTO_CLOSE OFF;
+GO
+
 USE AyfaCare;
 GO
 

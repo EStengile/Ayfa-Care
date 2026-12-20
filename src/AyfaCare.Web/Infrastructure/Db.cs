@@ -13,14 +13,29 @@ namespace AyfaCare.Web.Infrastructure
     {
         private const string ConnectionName = "AyfaCare";
 
+        // Optional per-machine override, set in the git-ignored Web.secrets.config,
+        // e.g. to use SQL Server Express instead of the LocalDB default in Web.config.
+        private const string OverrideKey = "ConnectionStrings:AyfaCare";
+
+        private static string ConnectionString
+        {
+            get
+            {
+                string overrideValue = ConfigurationManager.AppSettings[OverrideKey];
+                if (!string.IsNullOrWhiteSpace(overrideValue))
+                    return overrideValue;
+
+                var setting = ConfigurationManager.ConnectionStrings[ConnectionName];
+                if (setting == null)
+                    throw new ConfigurationErrorsException(
+                        $"Connection string '{ConnectionName}' is missing. See README.md > Getting started.");
+                return setting.ConnectionString;
+            }
+        }
+
         public static SqlConnection OpenConnection()
         {
-            var setting = ConfigurationManager.ConnectionStrings[ConnectionName];
-            if (setting == null)
-                throw new ConfigurationErrorsException(
-                    $"Connection string '{ConnectionName}' is missing. See README.md > Getting started.");
-
-            var connection = new SqlConnection(setting.ConnectionString);
+            var connection = new SqlConnection(ConnectionString);
             connection.Open();
             return connection;
         }

@@ -19,6 +19,7 @@
     <IISExpressWindowsAuthentication />
     <IISExpressUseClassicPipelineMode />
     <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -74,6 +75,16 @@
     <Content Include="FindDoctor.aspx" />
     <Content Include="Images\logo-mark-light.svg" />
     <Content Include="Images\logo-mark.svg" />
+    <Content Include="Images\photos\hero.jpg" />
+    <Content Include="Images\photos\patient.jpg" />
+    <Content Include="Images\photos\practitioners.jpg" />
+    <Content Include="Images\photos\service-clinics.jpg" />
+    <Content Include="Images\photos\service-consultation.jpg" />
+    <Content Include="Images\photos\service-dental.jpg" />
+    <Content Include="Images\photos\service-screening.jpg" />
+    <Content Include="Images\photos\service-virtual.jpg" />
+    <Content Include="Images\photos\service-womens-health.jpg" />
+    <Content Include="Images\photos\sign-in.jpg" />
     <Content Include="Logout.aspx" />
     <Content Include="MyAppointments.aspx" />
     <Content Include="PatientHome.aspx" />
@@ -98,7 +109,9 @@
     <Compile Include="Data\DoctorRepository.cs" />
     <Compile Include="Data\PatientRepository.cs" />
     <Compile Include="Data\TimeSlotRepository.cs" />
-    <Compile Include="Infrastructure\BasePage.cs" />
+    <Compile Include="Infrastructure\BasePage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Infrastructure\Db.cs" />
     <Compile Include="Infrastructure\EmailService.cs" />
     <Compile Include="Infrastructure\GridViewExtensions.cs" />
@@ -269,7 +282,8 @@
           <IISUrl>https://localhost:44375/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
-          <CustomServerUrl></CustomServerUrl>
+          <CustomServerUrl>
+          </CustomServerUrl>
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
